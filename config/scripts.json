@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "title": "Neck Cracking & Vertebral Artery Dissection",
+    "fps": 24,
+    "padSeconds": 0.35,
+    "endPadSeconds": 0.75
+  },
+  "languages": {
+    "en": {
+      "voice": "en-US-AndrewNeural",
+      "keyWords": [
+        "cracking",
+        "neck",
+        "artery",
+        "stroke",
+        "vertebral",
+        "brain",
+        "twist",
+        "dissection",
+        "lining",
+        "tears",
+        "blood",
+        "narrower",
+        "clot",
+        "blocks",
+        "oxygen",
+        "ischemic",
+        "rare",
+        "risk",
+        "headache",
+        "dizziness",
+        "vision",
+        "weakness",
+        "speaking",
+        "emergency",
+        "gently"
+      ],
+      "ui": {
+        "emergencyBanner": "SEEK EMERGENCY CARE IMMEDIATELY IF:",
+        "symptoms": [
+          {
+            "code": "01",
+            "icon": "headache",
+            "title": "SEVERE HEADACHE"
+          },
+          {
+            "code": "02",
+            "icon": "dizziness",
+            "title": "DIZZINESS"
+          },
+          {
+            "code": "03",
+            "icon": "vision",
+            "title": "DOUBLE VISION"
+          },
+          {
+            "code": "04",
+            "icon": "weakness",
+            "title": "WEAKNESS"
+          },
+          {
+            "code": "05",
+            "icon": "speech",
+            "title": "SPEECH TROUBLE"
+          },
+          {
+            "code": "911",
+            "icon": "emergency",
+            "title": "CALL 911 NOW"
+          }
+        ],
+        "riskTitle": "RARE COMPLICATION",
+        "riskSub": "EXACT RISK STILL UNCERTAIN",
+        "riskStat": "CLINICAL CAUTION ADVISED"
+      },
+      "shots": [
+        {
+          "id": "shot_01_hook",
+          "engine": "blender",
+          "scene": "cervical_twist_3d",
+          "rate": "+2%",
+          "pitch": "+1Hz",
+          "narration": "Cracking your neck too aggressively can tear a vital artery and trigger a stroke.",
+          "badge": "FORCEFUL NECK TWIST",
+          "accent": "crimson",
+          "sfx": "neck_crack"
+        },
+        {
+          "id": "shot_02_vertebral",
+          "engine": "blender",
+          "scene": "posterior_brain_3d",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "Running up both sides of your spine are the vertebral arteries, two vessels that deliver oxygen-rich blood straight to the back of your brain.",
+          "badge": "VERTEBRAL ARTERIES -> POSTERIOR BRAIN",
+          "accent": "cyan",
+          "sfx": "artery_whoosh"
+        },
+        {
+          "id": "shot_03_twist_strain",
+          "engine": "blender",
+          "scene": "cervical_strain_3d",
+          "rate": "+1%",
+          "pitch": "+0Hz",
+          "narration": "A sharp, forceful twist can rip the delicate inner lining of one of these vessels. Doctors call this an arterial dissection.",
+          "badge": "ARTERIAL DISSECTION",
+          "accent": "amber",
+          "sfx": "neck_crack"
+        },
+        {
+          "id": "shot_04_dissection_tear",
+          "engine": "blender",
+          "scene": "arterial_dissection_3d",
+          "rate": "-1%",
+          "pitch": "-2Hz",
+          "narration": "Once that lining tears, blood pushes into the artery wall itself, pinching the channel narrower and choking off normal flow.",
+          "badge": "INTIMAL TEAR  |  NARROWED LUMEN",
+          "accent": "crimson",
+          "sfx": "heartbeat"
+        },
+        {
+          "id": "shot_05_clot_travels",
+          "engine": "blender",
+          "scene": "thrombus_clot_3d",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "Worse, a blood clot can form right at the tear, break loose, and travel up into the brain until it blocks a vessel completely.",
+          "badge": "THROMBUS CLOT BLOCKING FLOW",
+          "accent": "amber",
+          "sfx": "clot_thud"
+        },
+        {
+          "id": "shot_06_ischemic_neurons",
+          "engine": "blender",
+          "scene": "ischemic_neurons_3d",
+          "rate": "-2%",
+          "pitch": "-2Hz",
+          "narration": "Cut off from oxygen, brain cells rapidly begin to die, causing an ischemic stroke.",
+          "badge": "ISCHEMIC STROKE  |  OXYGEN LOSS",
+          "accent": "crimson",
+          "sfx": "heartbeat"
+        },
+        {
+          "id": "shot_07_rare_risk",
+          "engine": "playwright",
+          "scene": "risk_angiogram_2d",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "While this complication is rare, researchers still cannot pin down the exact risk behind neck cracking.",
+          "badge": "RARE  |  EXACT RISK UNCERTAIN",
+          "accent": "amber",
+          "sfx": "soft_chime"
+        },
+        {
+          "id": "shot_08_symptoms_grid",
+          "engine": "playwright",
+          "scene": "emergency_symptoms_2d",
+          "rate": "+1%",
+          "pitch": "+1Hz",
+          "narration": "Still, if you ever experience a sudden severe headache, dizziness, double vision, weakness, or trouble speaking after twisting your neck, seek emergency medical care right away.",
+          "badge": "",
+          "accent": "crimson",
+          "sfx": "alert_ping"
+        },
+        {
+          "id": "shot_09_gentle_stretch",
+          "engine": "blender",
+          "scene": "gentle_stretch_3d",
+          "rate": "-2%",
+          "pitch": "-1Hz",
+          "narration": "Whenever your neck feels stiff, stretch gently instead, and avoid forceful twisting altogether.",
+          "badge": "GENTLE STRETCH  |  NO FORCEFUL TWIST",
+          "accent": "emerald",
+          "sfx": "soft_chime"
+        }
+      ]
+    },
+    "es": {
+      "voice": "es-MX-JorgeNeural",
+      "keyWords": [
+        "cuello",
+        "arteria",
+        "derrame",
+        "cerebral",
+        "vertebrales",
+        "cerebro",
+        "giro",
+        "disección",
+        "revestimiento",
+        "sangre",
+        "estrechando",
+        "coágulo",
+        "bloquear",
+        "oxígeno",
+        "isquémico",
+        "frecuente",
+        "riesgo",
+        "cabeza",
+        "mareos",
+        "visión",
+        "debilidad",
+        "hablar",
+        "inmediato",
+        "suavidad"
+      ],
+      "ui": {
+        "emergencyBanner": "ACUDE A URGENCIAS DE INMEDIATO SI NOTAS:",
+        "symptoms": [
+          {
+            "code": "01",
+            "icon": "headache",
+            "title": "DOLOR INTENSO"
+          },
+          {
+            "code": "02",
+            "icon": "dizziness",
+            "title": "MAREOS"
+          },
+          {
+            "code": "03",
+            "icon": "vision",
+            "title": "VISIÓN DOBLE"
+          },
+          {
+            "code": "04",
+            "icon": "weakness",
+            "title": "DEBILIDAD"
+          },
+          {
+            "code": "05",
+            "icon": "speech",
+            "title": "AL HABLAR"
+          },
+          {
+            "code": "911",
+            "icon": "emergency",
+            "title": "URGENCIAS 911"
+          }
+        ],
+        "riskTitle": "COMPLICACIÓN POCO FRECUENTE",
+        "riskSub": "RIESGO EXACTO AÚN INCIERTO",
+        "riskStat": "SE RECOMIENDA PRECAUCIÓN"
+      },
+      "shots": [
+        {
+          "id": "shot_01_hook",
+          "engine": "blender",
+          "scene": "cervical_twist_3d",
+          "rate": "+2%",
+          "pitch": "+1Hz",
+          "narration": "Tronarte el cuello con demasiada fuerza puede desgarrar una arteria vital y provocar un derrame cerebral.",
+          "badge": "GIRO BRUSCO DE CUELLO",
+          "accent": "crimson",
+          "sfx": "neck_crack"
+        },
+        {
+          "id": "shot_02_vertebral",
+          "engine": "blender",
+          "scene": "posterior_brain_3d",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "A ambos lados de tu columna suben las arterias vertebrales, dos vasos que llevan sangre rica en oxígeno directamente a la parte posterior de tu cerebro.",
+          "badge": "ARTERIAS VERTEBRALES -> CEREBRO POSTERIOR",
+          "accent": "cyan",
+          "sfx": "artery_whoosh"
+        },
+        {
+          "id": "shot_03_twist_strain",
+          "engine": "blender",
+          "scene": "cervical_strain_3d",
+          "rate": "+1%",
+          "pitch": "+0Hz",
+          "narration": "Un giro brusco o excesivo puede rasgar el revestimiento interno de una de estas arterias. En medicina, esto se conoce como disección arterial.",
+          "badge": "DISECCIÓN ARTERIAL",
+          "accent": "amber",
+          "sfx": "neck_crack"
+        },
+        {
+          "id": "shot_04_dissection_tear",
+          "engine": "blender",
+          "scene": "arterial_dissection_3d",
+          "rate": "-1%",
+          "pitch": "-2Hz",
+          "narration": "Cuando ese tejido se rompe, la sangre se filtra dentro de la propia pared arterial, estrechando el conducto y reduciendo el flujo sanguíneo.",
+          "badge": "DESGARRO INTERNO  |  CANAL ESTRECHADO",
+          "accent": "crimson",
+          "sfx": "heartbeat"
+        },
+        {
+          "id": "shot_05_clot_travels",
+          "engine": "blender",
+          "scene": "thrombus_clot_3d",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "Además, puede formarse un coágulo justo en el desgarro, desprenderse y viajar hacia el cerebro hasta bloquear por completo una arteria.",
+          "badge": "COÁGULO BLOQUEANDO EL FLUJO",
+          "accent": "amber",
+          "sfx": "clot_thud"
+        },
+        {
+          "id": "shot_06_ischemic_neurons",
+          "engine": "blender",
+          "scene": "ischemic_neurons_3d",
+          "rate": "-2%",
+          "pitch": "-2Hz",
+          "narration": "Sin suficiente oxígeno, las neuronas comienzan a morir rápidamente, provocando un accidente cerebrovascular isquémico.",
+          "badge": "ACV ISQUÉMICO  |  FALTA DE OXÍGENO",
+          "accent": "crimson",
+          "sfx": "heartbeat"
+        },
+        {
+          "id": "shot_07_rare_risk",
+          "engine": "playwright",
+          "scene": "risk_angiogram_2d",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "Aunque esta complicación es poco frecuente, el riesgo exacto de tronarse el cuello sigue sin estar del todo claro.",
+          "badge": "POCO FRECUENTE  |  RIESGO INCIERTO",
+          "accent": "amber",
+          "sfx": "soft_chime"
+        },
+        {
+          "id": "shot_08_symptoms_grid",
+          "engine": "playwright",
+          "scene": "emergency_symptoms_2d",
+          "rate": "+1%",
+          "pitch": "+1Hz",
+          "narration": "Aun así, si después de manipular tu cuello notas un dolor de cabeza repentino e intenso, mareos, visión doble, debilidad o dificultad para hablar, busca atención médica de inmediato.",
+          "badge": "",
+          "accent": "crimson",
+          "sfx": "alert_ping"
+        },
+        {
+          "id": "shot_09_gentle_stretch",
+          "engine": "blender",
+          "scene": "gentle_stretch_3d",
+          "rate": "-2%",
+          "pitch": "-1Hz",
+          "narration": "Cuando sientas rigidez en el cuello, estira con suavidad y evita siempre los giros forzados.",
+          "badge": "ESTIRAMIENTO SUAVE  |  SIN GIROS FORZADOS",
+          "accent": "emerald",
+          "sfx": "soft_chime"
+        }
+      ]
+    }
+  }
+}

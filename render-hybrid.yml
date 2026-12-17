@@ -1,0 +1,179 @@
+name: Render Neck Cracking Hybrid (Blender 4.2 Cycles 3D + Playwright 2D)
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: 'Language to render (en or es)'
+        required: true
+        default: 'en'
+        type: choice
+        options:
+          - en
+          - es
+      quality:
+        description: 'Render quality (preview = 540p fast test ~3m, hd = 1080p full quality ~14m)'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+          - preview
+          - hd
+
+jobs:
+  # Job 1: Audio-First Per-Beat TTS + Whisper Alignment + Dynamic timeline.json + SFX
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg + espeak-ng fallback
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate Audio-First Timeline, Word Captions & SFX
+        run: python3 scripts/generate_audio.py --lang ${{ inputs.language || 'en' }} --model base
+
+      - name: Upload Audio & Timeline Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-timeline-${{ inputs.language || 'en' }}
+          path: |
+            output/master_audio_${{ inputs.language || 'en' }}.wav
+            output/timeline_${{ inputs.language || 'en' }}.json
+            output/captions_${{ inputs.language || 'en' }}.srt
+          retention-days: 1
+
+  # Job 2A: Render all 7 Blender 4.2 LTS Cycles 3D Shots in Parallel!
+  render-blender-3d:
+    needs: [audio]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [0, 1, 2, 3, 4, 5, 8]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Timeline
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-timeline-${{ inputs.language || 'en' }}
+          path: output
+
+      - name: Install FFmpeg & X11/GL libs for Blender headless
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libgl1
+
+      - name: Download & Extract Blender 4.2.3 LTS
+        run: |
+          curl -fsSL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -o blender.tar.xz
+          tar -xf blender.tar.xz
+          mv blender-4.2.3-linux-x64 blender_bin
+
+      - name: Render 3D Shot ${{ matrix.shot }}
+        run: |
+          mkdir -p output/shots
+          SHOT_PAD=$(printf "%02d" ${{ matrix.shot }})
+          ./blender_bin/blender -b -P blender/render_shot.py --             --shot-index ${{ matrix.shot }}             --quality ${{ inputs.quality || 'preview' }}             --timeline output/timeline_${{ inputs.language || 'en' }}.json             --out output/shots/shot_${SHOT_PAD}.mp4
+
+      - name: Upload Blender Shot ${{ matrix.shot }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-shot-${{ matrix.shot }}
+          path: output/shots/shot_*.mp4
+          retention-days: 1
+
+  # Job 2B: Render 2D Editorial Shots & Transparent Caption/HUD Overlay in Playwright (Runs in Parallel with Blender!)
+  render-playwright-2d:
+    needs: [audio]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Timeline
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-timeline-${{ inputs.language || 'en' }}
+          path: output
+
+      - name: Install FFmpeg & clean system fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Render Playwright 2D Shots & Transparent Caption Overlay
+        run: |
+          node scripts/render_ui_overlay.js             --timeline output/timeline_${{ inputs.language || 'en' }}.json             --out-dir output/playwright             --quality ${{ inputs.quality || 'preview' }}
+
+      - name: Upload Playwright 2D Shots & Overlay
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-2d
+          path: |
+            output/playwright/shot_*.mp4
+            output/playwright/ui_overlay.mov
+          retention-days: 1
+
+  # Job 3: Stitch 3D + 2D Shots, Composite Transparent Captions & Mux Synced Audio
+  merge:
+    needs: [audio, render-blender-3d, render-playwright-2d]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Download all rendered artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Merge Hybrid 3D + 2D Video & Captions
+        run: |
+          LANG="${{ inputs.language || 'en' }}"
+          python3 scripts/merge_hybrid.py             --artifacts-dir artifacts             --timeline artifacts/audio-timeline-${LANG}/timeline_${LANG}.json             --audio artifacts/audio-timeline-${LANG}/master_audio_${LANG}.wav             --out output/neck-cracking-hybrid-${LANG}.mp4
+          cp artifacts/audio-timeline-${LANG}/captions_${LANG}.srt output/captions_${LANG}.srt
+
+      - name: Upload Final Hybrid 3D+2D Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: neck-cracking-hybrid-${{ inputs.language || 'en' }}-${{ inputs.quality || 'preview' }}
+          path: |
+            output/neck-cracking-hybrid-${{ inputs.language || 'en' }}.mp4
+            output/captions_${{ inputs.language || 'en' }}.srt
+          retention-days: 14

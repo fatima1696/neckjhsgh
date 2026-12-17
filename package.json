@@ -1,0 +1,13 @@
+{
+  "name": "neck-cracking-hybrid-3d-2d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hybrid Blender 4.2 Cycles 3D + Playwright Canvas 2D + Audio-First Python Pipeline (EN + ES)",
+  "scripts": {
+    "render-ui": "node scripts/render_ui_overlay.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}
